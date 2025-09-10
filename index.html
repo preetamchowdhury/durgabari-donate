@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toronto Durgabari Donations</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align:center; background:#f9f9f9; padding:30px; }
+  h1 { color:#333; }
+  .email-box { margin:20px auto; padding:12px; border:2px dashed #666; background:#fff; width:90%; max-width:400px; font-size:18px; display:flex; justify-content:space-between; align-items:center; }
+  button.copy { padding:10px 14px; border:none; border-radius:8px; background:#0ea5e9; color:white; cursor:pointer; font-weight:bold; }
+  .banks { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:12px; margin-top:20px; }
+  a.btn { display:block; padding:14px 16px; border-radius:12px; color:white; font-weight:bold; text-decoration:none; }
+  .td { background:#006643; }
+  .rbc { background:#003087; }
+  .scotia { background:#d81e05; }
+  .bmo { background:#e31837; }
+  .cibc { background:#ffb81c; color:#000; }
+  .tangerine { background:#ff6f00; }
+  .note { margin-top:18px; color:#555; font-size:14px; }
+</style>
+</head>
+<body>
+
+<h1>Toronto Durgabari Donations</h1>
+<p>To donate via Interac e-Transfer, send to:</p>
+
+<div class="email-box">
+  <span id="email">torontodurgabari2009@gmail.com</span>
+  <button class="copy" id="copyBtn">Copy</button>
+</div>
+
+<p>Open your bank below:</p>
+<div class="banks">
+  <a class="btn td" href="https://www.td.com/ca/en/personal-banking/products/ways-to-bank/online-and-mobile-banking" target="_blank">TD</a>
+  <a class="btn rbc" href="https://www.rbcroyalbank.com/ways-to-bank/online-banking/index.html" target="_blank">RBC</a>
+  <a class="btn scotia" href="https://www.scotiabank.com/ca/en/personal/ways-to-bank/scotia-online.html" target="_blank">Scotiabank</a>
+  <a class="btn bmo" href="https://www.bmo.com/main/personal/banking/bmo-online-banking/" target="_blank">BMO</a>
+  <a class="btn cibc" href="https://www.cibc.com/en/personal-banking/ways-to-bank.html" target="_blank">CIBC</a>
+  <a class="btn tangerine" href="https://www.tangerine.ca/en/ways-to-bank" target="_blank">Tangerine</a>
+</div>
+
+<p class="note">Copy the email above and paste it into your Interac e-Transfer recipient field in your bank app.</p>
+
+<script>
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    const email = document.getElementById('email').textContent.trim();
+    navigator.clipboard.writeText(email);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+</script>
+
+</body>
+</html>
